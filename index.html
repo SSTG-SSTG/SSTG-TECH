@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSTG TECH | Websites, Android Apps and Technical Support</title>
+<meta name="description" content="SSTG TECH builds websites and Android apps (APK) for businesses and gives reliable technical support. Based in Coimbatore, Tamil Nadu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1430;--ink2:#121F45;--text:#E6EBF8;--soft:#B3BEDB;
+  --cobalt:#2F5BFF;--cobalt-d:#1E3FD0;--sky:#6C8CFF;--amber:#FFB020;--mint:#2FD6A5;
+  --glass:rgba(18,31,69,.55);--edge:rgba(255,255,255,.12);
+  --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
+  --body:'Manrope','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--body);color:var(--text);background:radial-gradient(1200px 800px at 80% 0%,#1B2F73 0%,var(--ink) 55%) fixed,var(--ink);line-height:1.65;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;color:#fff}
+
+/* fixed 3D background, stays behind everything while the page scrolls */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+main,footer{position:relative;z-index:1}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(10,20,48,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.35rem;text-decoration:none;color:#fff}
+.logo span{color:var(--amber)}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:#C5CFEA}
+nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;padding:14px 26px;border-radius:10px;text-decoration:none;border:0;font:600 1rem var(--body);cursor:pointer;transition:background .2s,transform .2s;box-shadow:0 8px 24px -8px rgba(47,91,255,.8)}
+.btn:hover{background:var(--cobalt-d);transform:translateY(-2px)}
+.btn.alt{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.4);box-shadow:none}
+.btn.alt:hover{background:rgba(255,255,255,.12)}
+nav a.btn{color:#fff;padding:9px 18px}
+.menu-btn{display:none;background:none;border:1.5px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 12px;font:600 .9rem var(--body);color:#fff;cursor:pointer}
+
+/* hero */
+.hero{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;align-items:center;position:relative}
+.hero .copy{max-width:560px;padding:60px 0}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.4rem);font-weight:800;margin-bottom:22px}
+.hero p.lead{font-size:1.15rem;color:var(--soft);max-width:30em;margin-bottom:32px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* sections */
+section{padding:92px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;margin-bottom:14px}
+.sec-head p{color:var(--soft)}
+
+/* services: glass cards with 3D tilt */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;perspective:1100px}
+.card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:18px;padding:34px 30px;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,box-shadow .3s}
+.card:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.8)}
+.card:before{content:"";position:absolute;left:30px;right:30px;top:0;height:4px;border-radius:0 0 6px 6px;background:var(--c)}
+.card .ico{width:58px;height:58px;border-radius:14px;background:var(--c);display:grid;place-items:center;margin-bottom:22px;transform:translateZ(40px);box-shadow:0 14px 26px -10px var(--c)}
+.card .ico svg{width:28px;height:28px;stroke:#0A1430;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.5rem;margin-bottom:10px;transform:translateZ(24px)}
+.card p{color:var(--soft);font-size:.98rem;margin-bottom:16px}
+.card ul{list-style:none;display:grid;gap:6px;font-size:.93rem;font-weight:500}
+.card li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:10px}
+
+/* process */
+.band{background:rgba(10,20,48,.45);border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);backdrop-filter:blur(4px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.step{border-top:3px solid var(--sky);padding-top:18px;counter-increment:s}
+.step:before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2.3rem;color:var(--amber);display:block;line-height:1;margin-bottom:10px}
+.step h3{font-size:1.2rem;margin-bottom:8px}
+.step p{font-size:.95rem;color:var(--soft)}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.why h3{font-size:1.3rem;margin-bottom:8px;color:var(--amber)}
+.why p{color:var(--soft);font-size:.98rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.contact dl{margin-top:26px}
+.contact dt{font-weight:600;margin-top:16px;color:#fff}
+.contact dd{color:var(--soft)}
+.contact dd a{text-decoration:none;border-bottom:1px solid var(--edge)}
+form{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:18px;padding:30px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;color:#fff}
+input,select,textarea{width:100%;font:400 1rem var(--body);color:#fff;padding:12px 14px;border:1.5px solid var(--edge);border-radius:10px;background:rgba(10,20,48,.6);margin-bottom:18px}
+select option{color:#0A1430}
+input:focus,select:focus,textarea:focus{border-color:var(--sky);outline:none}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%}
+.note{font-size:.85rem;color:var(--soft);margin-top:12px;text-align:center}
+footer{padding:30px 0;background:rgba(5,10,28,.8);border-top:1px solid var(--edge);color:#8E9BC4;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .cards .rv.in{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+
+@media (prefers-reduced-motion:reduce){
+    .js .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:900px){
+  .cards,.why{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+  .hero{align-items:flex-start;min-height:760px}
+  .hero .copy{padding-top:44px}
+}
+@media (max-width:700px){
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--ink);border-bottom:1px solid var(--edge);padding:10px 24px 20px}
+  nav ul.open{display:flex}
+  nav li{width:100%;padding:10px 0}
+  .steps{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">SSTG <span>TECH</span></a>
+    <nav aria-label="Main">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#why">Why SSTG TECH</a></li>
+        <li><a class="btn" href="#contact">Get a free quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap" style="width:100%">
+      <div class="copy">
+        <h1>Websites and Android apps that help your business grow.</h1>
+        <p class="lead">SSTG TECH designs and builds websites and Android apps for businesses, and stays with you afterwards with fast, friendly technical support.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Start your project</a>
+          <a class="btn alt" href="#services">See our services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>What we do</h2>
+        <p>Three services, one team. You talk to the same people from the first idea to the day something needs fixing.</p>
+      </div>
+      <div class="cards">
+        <article class="card rv" style="--c:#2F5BFF">
+          <div class="ico"><svg viewBox="0 0 24 24" style="stroke:#fff"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+          <h3>Website development</h3>
+          <p>Fast, mobile-friendly websites that are easy for you to update.</p>
+          <ul><li>Business websites</li><li>Online stores</li><li>Web applications</li><li>Redesigns</li></ul>
+        </article>
+        <article class="card rv" style="--c:#FFB020">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3>Android app (APK)</h3>
+          <p>We build, test on real devices and hand over a ready-to-install APK.</p>
+          <ul><li>Custom Android apps</li><li>Website to app</li><li>Play Store publishing</li><li>App updates</li></ul>
+        </article>
+        <article class="card rv" style="--c:#2FD6A5">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>Technical support</h3>
+          <p>When something stops working, we find the cause and fix it fast.</p>
+          <ul><li>Bug fixing</li><li>Hosting and domain help</li><li>Maintenance plans</li><li>Speed and security checks</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="band">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>How a project works</h2>
+        <p>A clear path, so you always know what is happening and what comes next.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><h3>Talk</h3><p>Tell us about your business and goals. We reply with a clear plan, timeline and price.</p></div>
+        <div class="step rv"><h3>Design</h3><p>You see the look and layout first and approve it before we write the final code.</p></div>
+        <div class="step rv"><h3>Build and test</h3><p>We build it, test it on different phones and browsers, and share progress as we go.</p></div>
+        <div class="step rv"><h3>Launch and support</h3><p>We take it live, train you to use it, and stay available if anything goes wrong.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Why businesses choose SSTG TECH</h2>
+        <p>We keep things simple, honest and on schedule.</p>
+      </div>
+      <div class="why">
+        <div class="rv"><h3>Clear pricing</h3><p>You get the full quote before work starts. No surprise charges halfway through.</p></div>
+        <div class="rv"><h3>Built for mobile first</h3><p>Most of your customers will visit on a phone, so we design for small screens first.</p></div>
+        <div class="rv"><h3>Support that answers</h3><p>After launch you can still reach us. Real people reply, in Tamil or English.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="wrap contact">
+      <div class="rv">
+        <div class="sec-head" style="margin-bottom:0">
+          <h2>Tell us what you need</h2>
+          <p>Send a few details and we will get back to you with a free quote.</p>
+        </div>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:sstgtech33@gmail.com">sstgtech@gmail.com</a></dd>
+          <dt>Phone and WhatsApp</dt><dd><a href="tel:+918220732684">+91 82207 32684</a></dd>
+          <dt>Location</dt><dd>Coimbatore, Tamil Nadu, India</dd>
+        </dl>
+      </div>
+      <form id="quote" class="rv" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" type="text" autocomplete="name" required>
+        <label for="service">What do you need?</label>
+        <select id="service">
+          <option>A website</option>
+          <option>An Android app (APK)</option>
+          <option>Technical support</option>
+          <option>Something else</option>
+        </select>
+        <label for="msg">Tell us about your project</label>
+        <textarea id="msg" required></textarea>
+        <button class="btn" type="submit">Send on WhatsApp</button>
+        <p class="note" id="status" role="status">This opens WhatsApp with your message ready to send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> SSTG TECH. All rights reserved.</span>
+    <span>Websites, Android apps and technical support</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* menu, year */
+var btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* scroll reveal */
+var rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  rvs.forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el);});
+}else{rvs.forEach(function(el){el.classList.add('in');});}
+
+/* 3D tilt on service cards */
+if(!reduce&&window.matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.setProperty('--ry',(x*12).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*12).toFixed(2)+'deg');
+    });
+    c.addEventListener('mouseleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');});
+  });
+}
+
+/* WhatsApp form: replace the number (country code first, no + or spaces) */
+var WHATSAPP_NUMBER='918220732684';
+document.getElementById('quote').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('name').value.trim(),s=document.getElementById('service').value,m=document.getElementById('msg').value.trim(),st=document.getElementById('status');
+  if(!n||!m){st.textContent='Please enter your name and a short message.';return;}
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hello SSTG TECH, I am '+n+'. I need: '+s+'. Details: '+m),'_blank','noopener');
+  st.textContent='Thank you! Please send the message in WhatsApp and we will reply soon.';
+});
+
+/* ---------- Full-page 3D background (Three.js) ---------- */
+(function(){
+  if(!window.THREE)return;
+  var canvas=document.getElementById('bg'),renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(e){return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,120);
+  camera.position.set(0,0,10);
+  scene.add(new THREE.AmbientLight(0xffffff,.8));
+  var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,6,7);scene.add(dl);
+  var pl=new THREE.PointLight(0x2F5BFF,2.4,40);pl.position.set(-5,0,5);scene.add(pl);
+  var DEPTH=50;var K=DEPTH/34;           /* how far the camera travels down the scene */
+
+  function tex(w,h,draw){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+
+  /* hero cluster: website window + phone */
+  var browserTex=tex(840,520,function(x,w,h){
+    x.fillStyle='#F5F7FB';x.fillRect(0,0,w,h);x.fillStyle='#E4E9F4';x.fillRect(0,0,w,46);
+    ['#FF6B6B','#FFB020','#38C172'].forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(26+i*24,23,7,0,7);x.fill();});
+    x.fillStyle='#fff';rr(x,120,10,420,26,13);x.fill();
+    x.fillStyle='#0A1430';x.font='700 44px Arial';x.fillText('Your business,',44,130);x.fillText('online.',44,182);
+    x.fillStyle='#9AA6C4';rr(x,44,210,360,14,7);x.fill();rr(x,44,236,300,14,7);x.fill();
+    x.fillStyle='#2F5BFF';rr(x,44,276,170,50,12);x.fill();x.fillStyle='#fff';x.font='700 20px Arial';x.fillText('Get a quote',70,308);
+    var cs=['#2F5BFF','#FFB020','#0A1430'];
+    for(var i=0;i<3;i++){x.fillStyle='#fff';rr(x,44+i*250,370,230,110,14);x.fill();x.fillStyle=cs[i];rr(x,60+i*250,386,44,44,12);x.fill();x.fillStyle='#CBD3E8';rr(x,60+i*250,444,150,10,5);x.fill();}
+  });
+  var phoneTex=tex(360,720,function(x,w,h){
+    x.fillStyle='#0A1430';x.fillRect(0,0,w,h);
+    var g=x.createLinearGradient(0,0,w,300);g.addColorStop(0,'#2F5BFF');g.addColorStop(1,'#6C8CFF');
+    x.fillStyle=g;rr(x,24,70,312,230,24);x.fill();
+    x.fillStyle='#fff';x.font='700 34px Arial';x.fillText('SSTG',48,140);x.fillText('TECH App',48,186);
+    x.fillStyle='rgba(255,255,255,.65)';rr(x,48,214,160,12,6);x.fill();
+    for(var i=0;i<3;i++){x.fillStyle='#16255A';rr(x,24,330+i*92,312,76,18);x.fill();x.fillStyle=i==1?'#FFB020':'#2F5BFF';rr(x,40,346+i*92,44,44,12);x.fill();x.fillStyle='#8E9BC4';rr(x,100,352+i*92,150,12,6);x.fill();rr(x,100,376+i*92,100,10,5);x.fill();}
+    x.fillStyle='#050B1E';rr(x,130,18,100,22,11);x.fill();
+  });
+  var hero=new THREE.Group();scene.add(hero);
+  var dark=new THREE.MeshStandardMaterial({color:0x0A1430,roughness:.5,metalness:.3});
+  var browser=new THREE.Mesh(new THREE.BoxGeometry(4.2,2.6,.14),[dark,dark,dark,dark,new THREE.MeshBasicMaterial({map:browserTex}),dark]);
+  browser.position.set(-.3,.35,0);browser.rotation.y=-.18;hero.add(browser);
+  var amberM=new THREE.MeshStandardMaterial({color:0xFFB020,roughness:.4,metalness:.4});
+  var phone=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.6,.16),[amberM,amberM,amberM,amberM,new THREE.MeshBasicMaterial({map:phoneTex}),amberM]);
+  phone.position.set(2.6,-.65,1.1);phone.rotation.y=-.3;hero.add(phone);
+  var heroIco=new THREE.Mesh(new THREE.IcosahedronGeometry(3.3,1),new THREE.MeshBasicMaterial({color:0x4D73FF,wireframe:true,transparent:true,opacity:.28}));hero.add(heroIco);
+  var ringPivot=new THREE.Group();ringPivot.rotation.set(1.15,0,.3);hero.add(ringPivot);
+  ringPivot.add(new THREE.Mesh(new THREE.TorusGeometry(3.9,.015,8,160),new THREE.MeshBasicMaterial({color:0xFFB020,transparent:true,opacity:.7})));
+  var orbs=[];
+  for(var i=0;i<3;i++){var o=new THREE.Mesh(new THREE.SphereGeometry(.14+i*.03,20,20),new THREE.MeshStandardMaterial({color:i==1?0x2F5BFF:0xFFB020,emissive:i==1?0x2F5BFF:0xFFB020,emissiveIntensity:.8}));o.userData.a=i*2.1;ringPivot.add(o);orbs.push(o);}
+
+  /* scroll-driven objects: each one spins, floats and reacts when the camera passes it */
+  var items=[];
+  function mat(c,wire,op){return wire?new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:op||.4}):new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:.5,flatShading:true});}
+  function add(geo,m,x,y,z,s,spin){
+    var mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z);mesh.scale.setScalar(s);scene.add(mesh);
+    items.push({m:mesh,x:x,y:y,z:z,s:s,sx:spin[0],sy:spin[1],k:spin[2],ph:Math.random()*6.28,R:1.5+Math.random()*2.5,w:.35+Math.random()*.5});
+  }
+  /* big feature shapes placed along the page, left and right */
+  add(new THREE.TorusKnotGeometry(1.3,.38,120,16),mat(0x6C8CFF,true,.45),-5.8,-7.5*K,-2,1,[.25,.35,1.2]);
+  add(new THREE.OctahedronGeometry(1.5),mat(0x2F5BFF),5.8,-12.5*K,-1,1,[.3,.4,1.5]);
+  add(new THREE.TorusGeometry(1.9,.14,16,64),mat(0xFFB020),-5.6,-18*K,-2,1,[.5,.2,1.4]);
+  add(new THREE.IcosahedronGeometry(2.1,1),mat(0xFFB020,true,.4),5.6,-23*K,-2,1,[.2,.3,1]);
+  add(new THREE.DodecahedronGeometry(1.4),mat(0x6C8CFF),-5.4,-28.5*K,-1,1,[.35,.3,1.3]);
+  add(new THREE.BoxGeometry(2,2,2),mat(0x2FD6A5,true,.5),5.5,-32*K,-1,1,[.3,.35,1.2]);
+  add(new THREE.TorusKnotGeometry(1,.3,100,14),mat(0xFFB020,true,.4),-5.5,-36*K,-2,1,[.3,.3,1]);
+  /* small shapes scattered through the whole depth */
+  var gs=[new THREE.OctahedronGeometry(.5),new THREE.TetrahedronGeometry(.55),new THREE.BoxGeometry(.7,.7,.7),new THREE.IcosahedronGeometry(.5,0)];
+  var cols=[0x6C8CFF,0xFFB020,0x2F5BFF,0x2FD6A5];
+  for(var n=0;n<32;n++){
+    var side=n%2?1:-1,x=side*(3.6+Math.random()*5),y=2-Math.random()*(DEPTH+6),z=-7+Math.random()*7;
+    add(gs[n%4],mat(cols[n%4],n%3==0,.5),x,y,z,.5+Math.random()*.6,[.4+Math.random()*.6,.4+Math.random()*.6,1+Math.random()*2]);
+  }
+  /* star particles through the same depth */
+  var N=1400,pos=new Float32Array(N*3);
+  for(var j=0;j<N;j++){pos[j*3]=(Math.random()-.5)*34;pos[j*3+1]=7-Math.random()*(DEPTH+16);pos[j*3+2]=-14+Math.random()*15;}
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9FB4FF,size:.06,transparent:true,opacity:.75}));scene.add(stars);
+
+  /* state */
+  var TS=.25 /* automatic speed: 1 = old speed, .25 = quarter speed */,SPEED=4,wide=true,SIDE=1,target=0,cur=0,mx=0,tx=0;
+  function onScroll(){var max=document.documentElement.scrollHeight-window.innerHeight;target=max>0?Math.min(1,Math.max(0,window.pageYOffset/max)):0;}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('mousemove',function(e){tx=e.clientX/window.innerWidth-.5;});
+  function resize(){
+    var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    wide=w>900;SIDE=wide?1:.5;
+    if(wide){hero.position.set(2.6,0,0);hero.scale.setScalar(1);}
+    else{hero.position.set(0,-2.5,0);hero.scale.setScalar(Math.max(.5,w/760));}
+    onScroll();
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('load',onScroll);
+
+  function frame(t,dt,dScroll){
+    mx+=(tx-mx)*.05;
+    camera.position.set(mx*.9,-cur*DEPTH,10);camera.lookAt(mx*.3,-cur*DEPTH,0);
+    hero.rotation.y=Math.sin(t*.7)*.4+mx*.5;
+    browser.position.y=.35+Math.sin(t*1.6)*.2;
+    phone.position.y=-.65+Math.sin(t*1.8+1)*.25;phone.rotation.z=Math.sin(t*1.2)*.08;
+    heroIco.rotation.y+=dt*.4;heroIco.rotation.x+=dt*.25;
+    ringPivot.rotation.z=.3+t*.3;
+    orbs.forEach(function(o){var a=o.userData.a+t*1.6;o.position.set(Math.cos(a)*3.9,Math.sin(a)*3.9,0);});
+    stars.rotation.y=t*.03;
+    var camY=-cur*DEPTH;
+    for(var i=0;i<items.length;i++){
+      var it=items[i],m=it.m,near=Math.max(0,1-Math.abs(camY-it.y)/9);   /* 1 when the camera is level with it */
+      m.rotation.x+=dt*it.sx*SPEED*(1+near*2.5)+dScroll*it.k*90;
+      m.rotation.y+=dt*it.sy*SPEED*(1+near*2.5)+dScroll*it.k*140;
+      m.position.x=(it.x+Math.sin(cur*14+it.ph)*1.8+Math.cos(t*it.w+it.ph)*it.R*1.6)*SIDE;
+      m.position.y=it.y+Math.sin(t*it.w*1.3+it.ph)*it.R;
+      m.position.z=it.z+Math.cos(t*.6+it.ph)*1.6;
+      m.scale.setScalar(it.s*(wide?1:.7)*(1+near*.6));
+    }
+    renderer.render(scene,camera);
+  }
+
+  var clock=new THREE.Clock();
+  function loop(){
+    var dt=Math.min(clock.getDelta(),.05)*TS,t=clock.elapsedTime*TS;
+    var prev=cur;cur+=(target-cur)*.15;
+    frame(t,dt,cur-prev);
+    requestAnimationFrame(loop);
+  }
+  resize();
+  loop();
+})();
+</script>
+</body>
+</html>
