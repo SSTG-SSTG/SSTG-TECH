@@ -121,9 +121,10 @@ Without a domain, the site still works fine locally and on any temporary host; t
 ## Before going live
 
 - [x] Real logo integrated (mark, favicons, social image).
-- [ ] Have the domain? Run `node tools/set-domain.js https://yourdomain.com` (creates `sitemap.xml`, makes `og:image` absolute, adds canonical tags).
-- [ ] Upload the `sstg-tech` folder to Cloudflare Pages / Netlify / GitHub Pages (any static host).
-- [ ] After going live, submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+- [x] Hosted on **Cloudflare** (Workers) from GitHub `SSTG-SSTG/SSTG-TECH` — live at `https://sstg-tech.smartservicestechgroupsstg.workers.dev`.
+- [x] Domain applied for the current address: `node tools/set-domain.js https://sstg-tech.smartservicestechgroupsstg.workers.dev` → `sitemap.xml` created, `robots.txt` updated, canonical / `og:url` / absolute `og:image` / `twitter:image` / JSON-LD set on all 7 pages.
+- [ ] Custom domain (later, optional): buy one, connect it in Cloudflare, then re-run `node tools/set-domain.js https://yourdomain.com` and push.
+- [ ] Submit `https://sstg-tech.smartservicestechgroupsstg.workers.dev/sitemap.xml` in Google Search Console (optional; do it again for a custom domain later).
 
 ## Accessibility & SEO notes
 

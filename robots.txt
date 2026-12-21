@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sstg-tech.smartservicestechgroupsstg.workers.dev/sitemap.xml
