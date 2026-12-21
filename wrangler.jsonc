@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker that serves this static site.
+  // The name must stay "sstg-tech" so deploys update the existing Worker
+  // (https://sstg-tech.smartservicestechgroupsstg.workers.dev).
+  "name": "sstg-tech",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": ".",
+    // /about.html -> 307 -> /about (the canonical, clean URLs used in canonical tags and sitemap.xml)
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get 404.html with a real 404 status
+    "not_found_handling": "404-page"
+  }
+}

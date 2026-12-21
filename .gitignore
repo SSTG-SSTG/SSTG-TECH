@@ -1,0 +1,7 @@
+# Cloudflare Wrangler / local tooling
+.wrangler/
+.dev.vars*
+node_modules/
+
+# Empty build-output folder kept in the working copy
+.dist/

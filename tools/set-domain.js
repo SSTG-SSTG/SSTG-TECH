@@ -28,15 +28,18 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 
-/* index.html -> "/", others -> "/<file>" */
+/* index.html -> "/", others -> clean URLs (no ".html").
+   Cloudflare Workers static assets (html_handling "auto-trailing-slash", the default)
+   redirects /about.html -> 307 -> /about, so the clean URL is the canonical one.
+   Clean URLs also work on GitHub Pages, Netlify and Cloudflare Pages. */
 const PAGES = [
   { file: "index.html", loc: "/", priority: "1.0" },
-  { file: "about.html", loc: "/about.html", priority: "0.7" },
-  { file: "services.html", loc: "/services.html", priority: "0.8" },
-  { file: "contact.html", loc: "/contact.html", priority: "0.8" },
-  { file: "join-our-team.html", loc: "/join-our-team.html", priority: "0.6" },
-  { file: "client-privacy-policy.html", loc: "/client-privacy-policy.html", priority: "0.3" },
-  { file: "team-privacy-policy.html", loc: "/team-privacy-policy.html", priority: "0.3" },
+  { file: "about.html", loc: "/about", priority: "0.7" },
+  { file: "services.html", loc: "/services", priority: "0.8" },
+  { file: "contact.html", loc: "/contact", priority: "0.8" },
+  { file: "join-our-team.html", loc: "/join-our-team", priority: "0.6" },
+  { file: "client-privacy-policy.html", loc: "/client-privacy-policy", priority: "0.3" },
+  { file: "team-privacy-policy.html", loc: "/team-privacy-policy", priority: "0.3" },
 ];
 
 const OG_IMAGE = "/assets/img/og-image.png";
