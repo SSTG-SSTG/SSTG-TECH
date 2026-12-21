@@ -123,15 +123,22 @@ Only `404.html` is left out on purpose — it is `noindex` and should not be in 
 
 Without a domain, the site still works fine locally and on any temporary host; the only things missing are the canonical/absolute-URL tags above and the sitemap.
 
-## Hosting — Cloudflare Workers + GitHub
+## Hosting — Cloudflare Workers
 
-- Live at **https://sstg-tech.smartservicestechgroupsstg.workers.dev**
-- Source: GitHub **`SSTG-SSTG/SSTG-TECH`**, branch `main`
-- Every push to `main` triggers **Workers Builds** (`npx wrangler deploy`) using `wrangler.jsonc`, which serves the repository root as static assets under the Worker name `sstg-tech`.
+- Live at **https://sstg-tech.smartservicestechgroupsstg.workers.dev** — Cloudflare Worker `sstg-tech` in the Cloudflare account that owns the `smartservicestechgroupsstg` workers.dev subdomain (login `smartservicestechgroupsstg@gmail.com`).
+- Source: GitHub **`SSTG-SSTG/SSTG-TECH`**, branch `main`.
+- `wrangler.jsonc` makes Wrangler upload the repository root as static assets, with `not_found_handling: "404-page"` and the default clean-URL routing (`/about.html` → 307 → `/about`).
 - No build step, no dependencies, no `package.json` needed.
 - `.assetsignore` keeps `.git`, `tools/`, `README.md`, `wrangler.jsonc` etc. off the public site.
 
-To deploy manually from this folder (optional, needs `npx wrangler login` once): `npx wrangler deploy`.
+### Deploying
+
+```powershell
+# from this folder — needs `npx wrangler login` once
+npx wrangler deploy
+```
+
+Every push to `main` also triggers **Workers Builds** (`npx wrangler deploy`). For a push to update this live URL, the Worker must be connected to the GitHub repository from **the same Cloudflare account that owns the workers.dev address** (Dashboard → Workers & Pages → `sstg-tech` → Settings → Builds → Connect). If pushes build successfully but the live site does not change, the Git connection is attached to a different Cloudflare account.
 
 ## Before going live
 
